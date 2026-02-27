@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos+In&family=Edu+SA+Beginner:wght@400..700&family=Playwrite+CA:wght@100..400&family=Playwrite+CU+Guides&display=swap" rel="stylesheet">
+    <title>A Game Hub</title>
+
+    <style>
+        :root {
+            --main-bg: linear-gradient(360deg, #840000, #000);
+            --side-bg: linear-gradient(to top, #640000, #000);
+            --accent: #840000;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-family: 'monospace';
+        }
+
+        body.theme-midnight {
+            --main-bg: linear-gradient(360deg, #001a33, #000);
+            --side-bg: linear-gradient(to top, #002b52, #000);
+            --accent: #00a2ff;
+        }
+
+        body.theme-pink {
+            --main-bg: linear-gradient(360deg, #7a3992, #3a0047);
+            --side-bg: linear-gradient(to top, #640082, #690080);
+            --accent: #dd6cff;
+        }
+
+        body.theme-emerald {
+            --main-bg: linear-gradient(360deg, #002d1a, #000);
+            --side-bg: linear-gradient(to top, #004d2c, #000);
+            --accent: #00ff88;
+        }
+
+        body.theme-void {
+            --main-bg: #050505;
+            --side-bg: #000;
+            --accent: #ffffff;
+            --glass: rgba(255, 255, 255, 0.02);
+        }
+
+        body {
+            color: white;
+            text-align: center;
+            font-family: var(--font-family);
+            margin: 0;
+            min-height: 100vh;
+            background: var(--main-bg);
+            background-attachment: fixed;
+            display: flex;
+            transition: background 0.5s ease, font-family 0.3s ease;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            width: 70px;
+            background: var(--side-bg);
+            height: 100vh;
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            transition: background 0.5s ease;
+            z-index: 10;
+        }
+
+        .nav-icon {
+            width: 32px;
+            margin-bottom: 35px;
+            filter: brightness(0) invert(1);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s;
+            opacity: 0.6;
+        }
+
+        .nav-icon:hover {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        .nav-icon.active {
+            opacity: 1;
+            filter: drop-shadow(0 0 8px var(--accent)) brightness(0) invert(1);
+        }
+
+        #main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        #iframe {
+            width: 95%;
+            height: 90vh;
+            padding: 10px;
+            border-radius: 20px;
+            display: none;
+            border: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.2);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 0 20px rgba(0,0,0);
+        }
+
+        .fancy-font {
+            font-family: 'Betania Patmos In', serif;
+            color: var(--accent);
+            display: inline-block;
+        }
+
+        h3 { opacity: 0.7; font-weight: 300; }
+
+        .settings-grid {
+            display: grid;
+            gap: 20px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        select:hover, button:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+        }
+
+        option { background: #111; }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" id="home" class="nav-icon active" title="Home">
+        <img src="https://cdn-icons-png.flaticon.com/512/13/13973.png" id="game" class="nav-icon" title="Games">
+        <img src="https://cdn-icons-png.flaticon.com/256/3524/3524659.png" id="setts" class="nav-icon" title="Settings">
+    </div>
+
+    <div id="main-content">
+        <iframe src="games.html" id="iframe"></iframe>
+        
+        <div id="home-content" class="glass-card">
+            <h1 class="hero-title">Welcome to a <span class="fancy-font">game hub</span></h1>
+            <h3>Created by Denish</h3>
+        </div>
+
+        <div id="setting-content" class="glass-card" style="display: none;">
+            <h1 class="hero-title">Settings</h1>
+            
+            <div class="settings-grid">
+                <div>
+                    <label style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Visual Theme</label>
+                    <select id="themeSelect">
+                        <option value="default">Crimson Maroon</option>
+                        <option value="theme-midnight">Midnight Blue</option>
+                        <option value="theme-emerald">Emerald Forest</option>
+                         <option value="theme-pink">Pink World</option>
+                        <option value="theme-void">Deep Void</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Typography</label>
+                    <button id="fontToggle">Switch to Sans-Serif</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const elements = {
+            body: document.body,
+            iframe: document.getElementById('iframe'),
+            homeContent: document.getElementById('home-content'),
+            settContent: document.getElementById('setting-content'),
+            themeSelect: document.getElementById('themeSelect'),
+            fontToggle: document.getElementById('fontToggle'),
+            navIcons: document.querySelectorAll('.nav-icon')
+        };
+
+        function applyTheme(themeName) {
+            elements.body.classList.remove('theme-midnight', 'theme-emerald', 'theme-void', 'theme-pink');
+            if (themeName !== 'default') elements.body.classList.add(themeName);
+            localStorage.setItem('gamehub-theme', themeName);   
+        }
+
+        function applyFont(fontName) {
+            elements.body.style.setProperty('--font-family', fontName);
+            elements.fontToggle.innerText = fontName === 'monospace' ? 'Switch to Sans-Serif' : 'Switch to Monospace';
+            localStorage.setItem('gamehub-font', fontName);
+        }
+
+        function showPage(pageId) {
+            elements.iframe.style.display = 'none';
+            elements.homeContent.style.display = 'none';
+            elements.settContent.style.display = 'none';
+            
+            if (pageId === 'game') elements.iframe.style.display = 'block';
+            else if (pageId === 'setts') elements.settContent.style.display = 'block';
+            else elements.homeContent.style.display = 'block';
+
+            elements.navIcons.forEach(icon => icon.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('gamehub-theme') || 'default';
+            const savedFont = localStorage.getItem('gamehub-font') || 'monospace';
+            
+            applyTheme(savedTheme);
+            applyFont(savedFont);
+            elements.themeSelect.value = savedTheme;
+        });
+
+        elements.navIcons.forEach(icon => {
+            icon.addEventListener('click', () => showPage(icon.id));
+        });
+
+        elements.themeSelect.addEventListener('change', (e) => applyTheme(e.target.value));
+
+        elements.fontToggle.addEventListener('click', () => {
+            const current = getComputedStyle(elements.body).getPropertyValue('--font-family').trim();
+            const next = current.includes('monospace') ? 'sans-serif' : 'monospace';
+            applyFont(next);
+        });
+    </script>
+
+</body>
+</html>
